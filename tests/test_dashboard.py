@@ -14,7 +14,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 from src.indicators import calc  # noqa: E402
 from src.utils.paths import ROOT  # noqa: E402
 
-VIEWS = ["national_overview", "county_comparison", "affordability", "affordability_index", "supply", "demand_gap", "vacancy_needs", "insights", "simulator", "methodology"]
+VIEWS = ["national_overview", "county_comparison", "affordability", "affordability_index", "supply", "demand_gap", "forecasting", "vacancy_needs", "insights", "simulator", "methodology"]
 
 
 @pytest.fixture(autouse=True)
@@ -230,4 +230,28 @@ def test_demand_gap_county_selectbox_works(tables):
     avail = [opt for opt in sel.options]
     assert len(avail) >= 2
     sel.select(avail[-1]).run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+# ----------------------------------------------------------------------------- forecasting page
+def test_forecasting_page_renders_and_has_model_tables(tables):
+    at = run("forecasting", timeout=300)
+    assert not at.exception, [e.value for e in at.exception]
+    body = text(at)
+    assert "HomeScope Ireland" in body
+    assert "not official forecasts" in body.lower() or "not forecasts" in body.lower() or "exploratory models" in body.lower()
+    # Both model comparison dataframes rendered
+    assert len(at.dataframe) >= 2
+    # Each comparison table has 3 rows (one per model)
+    for df in at.dataframe:
+        assert len(df.value) == 3
+
+
+def test_forecasting_page_model_selector_works(tables):
+    at = run("forecasting", timeout=300)
+    # Select Naive for rent
+    at.selectbox(key="fc_rent_model").select("Naive").run()
+    assert not at.exception, [e.value for e in at.exception]
+    # Select Seasonal naive for PPI
+    at.selectbox(key="fc_ppi_model").select("Seasonal naive").run()
     assert not at.exception, [e.value for e in at.exception]
