@@ -29,6 +29,7 @@ PAGES = [
     ("08_data_and_methodology", "methodology", 1500),
     ("09_affordability_index", "affordability_index", 4300),
     ("10_supply_demand_gap", "demand_gap", 3800),
+    ("11_price_rent_forecasting", "forecasting", 2800),
 ]
 
 
