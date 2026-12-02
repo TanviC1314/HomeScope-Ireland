@@ -161,6 +161,30 @@ _LIST: List[Indicator] = [
               "do not score high merely from a low base.",
               "Relative ranking only (not an absolute affordability threshold, not a forecast). No county price levels exist, so prices enter as REGIONAL growth shared by all "
               "counties in a region. Per-person income overstates burdens. Component weights drive rankings: see the sensitivity indicator. Mortgage affordability is not covered."),
+    Indicator("rent_forecast", "National average rent forecast", "Affordability", "estimate",
+              "Walk-forward h-step-ahead comparison of three models on the national quarterly average RTB rent series: "
+              "(1) Naive (last value carried forward), (2) Seasonal naive (same quarter one year ago), "
+              "(3) Holt-Winters ETS (additive trend + additive seasonality, fit by maximum likelihood). "
+              "Backtest MAE and MAPE are computed by re-fitting each model on a growing window and recording the h-step-ahead error. "
+              "Prediction intervals: empirical error quantiles (naive/seasonal naive) or ±z×σ√h (ETS residual std).",
+              "CSO RIQ02 (RTB Average Monthly Rent Report); Census 2022 private-rented households (F2004) for county weights",
+              "Quarterly 2007Q4 to latest quarter; backtest window min 24 observations.",
+              "National series is the weighted mean of 26 county rents (Census 2022 private-rented HH weights, held fixed). "
+              "ETS uses additive trend and additive seasonality with seasonal period 4. Walk-forward backtest evaluates h-step-ahead "
+              "accuracy; each step re-estimates parameters.",
+              "Short series (≈73 quarters) makes ETS parameter estimates unstable. No structural breaks, policy changes or "
+              "macroeconomic drivers are modelled. Prediction intervals use in-sample variance (ETS) or empirical backtest quantiles "
+              "(naive) and are likely too narrow for multi-year horizons. These are exploratory models, not official forecasts."),
+    Indicator("ppi_forecast", "National house-price index forecast", "Affordability", "estimate",
+              "Walk-forward h-step-ahead comparison of the same three model families (Naive, Seasonal naive, Holt-Winters ETS) on "
+              "the monthly national residential property price index (houses, base 2015 = 100, CSO HPM09). "
+              "ETS uses seasonal period 12. Metrics and intervals as per the rent forecast.",
+              "CSO HPM09 (Residential Property Price Index)",
+              "Monthly 2005 January to latest month; backtest window min 24 observations.",
+              "ETS uses additive trend and additive seasonality (seasonal period 12) with optimised parameters. Walk-forward backtest "
+              "re-estimates parameters at each step.",
+              "An index, not a euro price. No county-level prices are available. Prediction intervals narrow with horizon but are "
+              "likely under-stated at multi-year horizons. No macroeconomic or policy covariates. Not an official forecast."),
     Indicator("affordability_index_sensitivity", "Affordability index sensitivity analysis", "Affordability", "estimate",
               "Rank stability of the index under (a) six named weighting scenarios, (b) dropping each component in turn (weights renormalised), (c) three standardisation methods "
               "(min-max, z-score, percentile rank), (d) 5,000 random weight sets: flat Dirichlet (any weighting equally likely) and Dirichlet concentrated around the baseline weights "
