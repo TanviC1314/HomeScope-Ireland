@@ -26,6 +26,7 @@ PAGES = {
         st.Page("views/supply.py", title="Housing Supply", icon="🏗️"),
         st.Page("views/demand_gap.py", title="Supply-Demand Gap", icon="📉"),
         st.Page("views/forecasting.py", title="Price & Rent Forecasting", icon="📈"),
+        st.Page("views/vacancy_reuse.py", title="Vacancy Reuse Opportunities", icon="♻️"),
         st.Page("views/vacancy_needs.py", title="Vacancy and Housing Needs", icon="🔑"),
     ],
     "Decision support": [

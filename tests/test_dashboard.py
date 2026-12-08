@@ -14,7 +14,7 @@ from streamlit.testing.v1 import AppTest  # noqa: E402
 from src.indicators import calc  # noqa: E402
 from src.utils.paths import ROOT  # noqa: E402
 
-VIEWS = ["national_overview", "county_comparison", "affordability", "affordability_index", "supply", "demand_gap", "forecasting", "vacancy_needs", "insights", "simulator", "methodology"]
+VIEWS = ["national_overview", "county_comparison", "affordability", "affordability_index", "supply", "demand_gap", "forecasting", "vacancy_reuse", "vacancy_needs", "insights", "simulator", "methodology"]
 
 
 @pytest.fixture(autouse=True)
@@ -230,6 +230,26 @@ def test_demand_gap_county_selectbox_works(tables):
     avail = [opt for opt in sel.options]
     assert len(avail) >= 2
     sel.select(avail[-1]).run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+# ----------------------------------------------------------------------------- vacancy reuse page
+def test_vacancy_reuse_page_renders_and_has_kpis(tables):
+    at = run("vacancy_reuse")
+    assert not at.exception, [e.value for e in at.exception]
+    body = text(at)
+    assert "HomeScope Ireland" in body
+    assert "vacant" in body.lower()
+    # Methodology warning on page
+    assert "not mean available" in body.lower() or "screening" in body.lower()
+    # At least 4 KPI cards
+    kpi_count = body.count("hs-card")
+    assert kpi_count >= 4
+
+
+def test_vacancy_reuse_county_highlight_works(tables):
+    at = run("vacancy_reuse")
+    at.multiselect(key="vru_highlight").set_value(["Kerry", "Clare"]).run()
     assert not at.exception, [e.value for e in at.exception]
 
 
