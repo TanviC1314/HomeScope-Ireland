@@ -30,6 +30,7 @@ PAGES = [
     ("09_affordability_index", "affordability_index", 4300),
     ("10_supply_demand_gap", "demand_gap", 3800),
     ("11_price_rent_forecasting", "forecasting", 2800),
+    ("12_vacancy_reuse", "vacancy_reuse", 3200),
 ]
 
 
