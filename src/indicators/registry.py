@@ -88,6 +88,28 @@ _LIST: List[Indicator] = [
               "CSO RIQ02, RAA02", "Rent: latest quarter. Income: latest year published (2024).",
               "Per-person income is the only county income measure available.",
               "Per-person income is lower than household income, so the level overstates the burden. Use only to compare counties, not as an absolute threshold."),
+    Indicator("vacancy_addressable_range", "Addressable vacancy range (county)", "Vacancy", "estimate",
+              "Low and high estimates of the number of vacant dwellings that might be reusable, applying Census 2022 "
+              "vacancy-reason shares to the latest ESB-based vacancy count. "
+              "Low = 'In market transition' share (For Sale + Rental + New Build) × latest vacant. "
+              "High = ('In market transition' + 'Needs work / probate') share × latest vacant. "
+              "These are analytical screening estimates — not counts of habitable or available homes.",
+              "CSO VAC14 (ESB-based vacancy estimates); CSO F2014 (Census 2022 vacancy reasons)",
+              "ESB vacancy: Q4 latest available year. Census reasons: April 2022 (fixed shares applied to later vacancy counts).",
+              "Census 2022 reason shares are fixed and applied to later ESB counts; the composition of vacancy may have changed. "
+              "ESB counts are based on electricity consumption patterns and differ from Census counts.",
+              "Does not establish that any dwelling is habitable, available to purchase/rent, or economical to restore. "
+              "Reason shares are from Census night 2022; real vacancy turnover is unknown."),
+    Indicator("vacancy_opportunity_score", "Vacancy reuse opportunity score (county)", "Vacancy", "estimate",
+              "Composite screening score (0–1 relative) combining: (1) vacancy rate, (2) long-term vacancy share, "
+              "(3) rent level as a proxy for housing pressure. Each component is min-max normalised across the 26 counties; "
+              "score = mean of three components. Rank 1 = county where reuse would most relieve pressure.",
+              "CSO VAC14, VAC23 (long-term vacancy), CSO RIQ02 (RTB rents)",
+              "Vacancy: Q4 latest. Long-term vacancy: Q4 2024. Rents: latest quarter available.",
+              "Equal weights for all three components (a documented analytical choice). Min-max normalisation is relative: "
+              "a county can score high even if conditions are good in absolute terms.",
+              "Relative ranking only — not an absolute threshold or a priority list for investment. "
+              "Does not capture dwelling condition, land ownership, or feasibility of restoration."),
     Indicator("vacancy_rate_esb", "Vacancy rate (estimated)", "Vacancy", "published",
               "Vacant dwellings / dwelling stock x 100, summed from local-authority counts (not an average of rates).",
               "CSO VAC14 (ESB-based estimate of vacant dwellings)", "Q4 2022, Q4 2023, Q4 2024.",
