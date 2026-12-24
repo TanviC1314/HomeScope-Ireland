@@ -207,6 +207,20 @@ _LIST: List[Indicator] = [
               "re-estimates parameters at each step.",
               "An index, not a euro price. No county-level prices are available. Prediction intervals narrow with horizon but are "
               "likely under-stated at multi-year horizons. No macroeconomic or policy covariates. Not an official forecast."),
+    Indicator("housing_map_layer_catalogue", "Advanced housing map layer catalogue", "Overview", "derived",
+              "Assembles 12 county-level indicator layers across 5 themes (supply, affordability, vacancy, demand, social need) "
+              "into a unified switchable choropleth layer set. Each layer normalises the underlying indicator value to a "
+              "consistent output format (county, value, formatted_value, year_label). The vacancy opportunity score and "
+              "affordability index are inherited from their own indicators; all others are sourced from calculations.py and "
+              "passed through without further transformation.",
+              "CSO NDQ06, F1003, F2001, F2004, F2020, RIQ02 (RTB), HPM09, TRS38, RAA02, VAC14, VAC23, SCA10, PEA08",
+              "Layer-specific; see layer_catalogue() metadata for per-layer periods.",
+              "Layers are computed independently; county names must match across sources. NUTS3 regional price data is "
+              "mapped to counties via the dim_county lookup table (each county mapped to its NUTS3 region). "
+              "Long-term vacancy share uses the Q4 2024 ESB dataset.",
+              "Layer values reflect the latest available data for each source individually; periods are not synchronised. "
+              "NUTS3 mapping means all counties in the same region share the same price-based values. "
+              "Some layers may be revised as new CSO releases are published."),
     Indicator("affordability_index_sensitivity", "Affordability index sensitivity analysis", "Affordability", "estimate",
               "Rank stability of the index under (a) six named weighting scenarios, (b) dropping each component in turn (weights renormalised), (c) three standardisation methods "
               "(min-max, z-score, percentile rank), (d) 5,000 random weight sets: flat Dirichlet (any weighting equally likely) and Dirichlet concentrated around the baseline weights "
