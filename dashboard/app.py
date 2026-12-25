@@ -29,6 +29,7 @@ PAGES = {
         st.Page("views/forecasting.py", title="Price & Rent Forecasting", icon="📈"),
         st.Page("views/vacancy_reuse.py", title="Vacancy Reuse Opportunities", icon="♻️"),
         st.Page("views/vacancy_needs.py", title="Vacancy and Housing Needs", icon="🔑"),
+        st.Page("views/homelessness.py", title="Homelessness Trends", icon="🏠"),
     ],
     "Decision support": [
         st.Page("views/insights.py", title="Insights and Recommendations", icon="💡"),
