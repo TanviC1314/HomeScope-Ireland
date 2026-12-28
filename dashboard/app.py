@@ -32,6 +32,7 @@ PAGES = {
         st.Page("views/homelessness.py", title="Homelessness Trends", icon="🏠"),
         st.Page("views/rent_to_income.py", title="Rent-to-Income by LA", icon="💸"),
         st.Page("views/tenure_composition.py", title="Tenure & Stock Composition", icon="🏘️"),
+        st.Page("views/social_housing_need.py", title="Social Housing Need", icon="🏠"),
     ],
     "Decision support": [
         st.Page("views/insights.py", title="Insights and Recommendations", icon="💡"),
