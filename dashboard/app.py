@@ -35,6 +35,7 @@ PAGES = {
         st.Page("views/social_housing_need.py", title="Social Housing Need", icon="🏠"),
         st.Page("views/income_affordability_gap.py", title="Income & Affordability Gap", icon="💶"),
         st.Page("views/construction_activity.py", title="Construction Activity", icon="🏗️"),
+        st.Page("views/planning_pipeline.py", title="Planning Pipeline", icon="📋"),
     ],
     "Decision support": [
         st.Page("views/insights.py", title="Insights and Recommendations", icon="💡"),
