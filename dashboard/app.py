@@ -39,6 +39,7 @@ PAGES = {
         st.Page("views/population_housing.py", title="Population vs Housing Supply", icon="👥"),
         st.Page("views/county_scorecard.py", title="County Housing Scorecard", icon="🏆"),
         st.Page("views/vacancy_analysis.py", title="Vacancy Deep-Dive", icon="🏚️"),
+        st.Page("views/rent_dynamics.py", title="Rent Dynamics", icon="📈"),
     ],
     "Decision support": [
         st.Page("views/insights.py", title="Insights and Recommendations", icon="💡"),
