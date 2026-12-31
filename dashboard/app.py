@@ -42,6 +42,9 @@ PAGES = {
         st.Page("views/rent_dynamics.py", title="Rent Dynamics", icon="📈"),
         st.Page("views/household_formation.py", title="Household Formation", icon="👨‍👩‍👧"),
     ],
+    "Reference": [
+        st.Page("views/data_sources.py", title="Data Sources", icon="📂"),
+    ],
     "Decision support": [
         st.Page("views/insights.py", title="Insights and Recommendations", icon="💡"),
         st.Page("views/simulator.py", title="Policy Scenario Simulator", icon="🧪"),

@@ -27,6 +27,10 @@
 | V. Phase 2, Day 14 - Planning Permission Pipeline | Done | `src/indicators/planning_pipeline.py`: national long-run 1975-2025 (peak 101,653 in 2004 vs 34,974 in 2025), 8-region breakdown, type mix (41% apartments), permissions-to-completions ratio; 3-tab dashboard; 18 tests (453 total) |
 | W. Phase 2, Day 15 - Population vs Housing Supply | Done | `src/indicators/population_housing.py`: county population trend 2017-2026, supply vs demand (completions per 1,000 new residents), housing stress index (Mayo highest); 3-tab dashboard; 17 tests (470 total) |
 | X. Phase 2, Day 16 - County Housing Scorecard | Done | `src/indicators/county_scorecard.py`: 5-dimension composite (supply, affordability, vacancy, social need, population pressure) normalised 0-10; Kilkenny best (7.11), Galway most stressed (3.73); 3-tab dashboard with radar chart and heatmap; 10 tests (480 total) |
+| Y. Phase 2, Day 17 - Vacancy Deep-Dive | Done | `src/indicators/vacancy_analysis.py`: 70,149 total vacant nationally (3.17%), 37,143 long-term vacant, top reason Rental Property (20.6%), Leitrim highest rate (7.8%); 3-tab dashboard; 17 tests (497 total) |
+| Z. Phase 2, Day 18 - Rent Dynamics | Done | `src/indicators/rent_dynamics.py`: bedroom-size comparison (1-4+), property type trend, city vs county premium (Galway City +13% over county), national rent growth 2016-2024 (+71.3%); 3-tab dashboard; 18 tests (515 total) |
+| AA. Phase 2, Day 19 - Household Formation | Done | `src/indicators/household_formation.py`: avg HH size declined 1.19 persons since 1971 (now 2.74), 556,937 extra dwellings needed in 2022 purely from smaller households, HH growth outpaced population by 80pp; 3-tab dashboard; 18 tests (533 total) |
+| AB. Phase 2, Day 20 - Data Sources | Done | `dashboard/views/data_sources.py`: interactive catalogue of all 20 CSO datasets (themes, granularity, periods, raw rows, use in project); filterable table |
 | I. Documentation | Done | README, DATA_CATALOGUE, DATA_QUALITY, INDICATORS, SQL_RESULTS, screenshots |
 
 ## Decisions and findings worth knowing
